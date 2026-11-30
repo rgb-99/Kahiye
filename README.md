@@ -42,6 +42,8 @@ The local fallback posts one sentence to `/api/tts` on the app server, synthesiz
 
 Dependency: [eSpeak NG](https://github.com/espeak-ng/espeak-ng), packaged by Debian (GPL-3.0-or-later; package copyright/license notices remain in the container). Hindi support is listed in its [language documentation](https://github.com/espeak-ng/espeak-ng/blob/master/docs/languages.md). The synthesizer runs as a separate executable; Kahiye sends plain text through stdin, never a shell command.
 
+**Read aloud by operator** now starts Hindi audio, just like **Play Hindi**. It does not acknowledge the section. Use **Confirm after listening** separately after reviewing with the applicant. When neither audio route is available, **Confirm I read this aloud manually** records a human read-back explicitly.
+
 **Wispr Flow:** click **Wispr Flow / External dictation**, use the installed desktop app's configured shortcut, then preview the inserted text. This compatibility path needs no Kahiye API key. Flow itself requires an account/internet. Its official native API exists but requires approved access and is not connected here. See [integration decision and setup](docs/WISPR_INTEGRATION.md).
 
 Case records live in browser memory. Refreshing or closing the tab loses unsaved work. Clear case cancels capture and playback. Explicit clipboard and print actions create copies outside the app. Use invented data for demos.

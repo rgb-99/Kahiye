@@ -28,7 +28,8 @@ try{
   assert.ok(decoded.duration>1&&decoded.nonzero);
   await page.getByRole('button',{name:/B · Family correction/}).click();
   await page.getByRole('button',{name:/^Read back/}).click();
-  await page.getByRole('button',{name:'Play Hindi',exact:true}).first().click();
+  await page.getByRole('button',{name:'Read aloud by operator',exact:true}).first().click();
+  await expect(page.locator('.readback article').first().getByText('Acknowledged',{exact:true})).toHaveCount(0);
   await expect.poll(()=>page.evaluate(()=>window.__localAudio?.currentTime??0)).toBeGreaterThan(0.1);
   await expect(page.locator('.readback article.speaking')).toHaveCount(1);
   await page.getByRole('button',{name:'Pause',exact:true}).click();

@@ -80,7 +80,7 @@ test('unsupported compound content cannot partially commit from the UI',async({p
   await expect(page.getByLabel('Relationship for Pooja Verma')).toHaveValue('daughter');
 });
 
-test('Hindi sentence playback advances and cancels stale callbacks',async({page})=>{
+test('operator read-aloud plays audio without acknowledgement and cancels stale callbacks',async({page})=>{
   await page.addInitScript(()=>{
     const w=window as any;
     Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'hi-IN'}],addEventListener(){},removeEventListener(){},cancel(){},pause(){},resume(){},speak(u:any){w.lastUtterance=u;u.onstart?.();}}});
@@ -88,8 +88,9 @@ test('Hindi sentence playback advances and cancels stale callbacks',async({page}
   });
   await page.goto('/');await page.getByRole('button',{name:/B · Family correction/}).click();
   await page.getByRole('button',{name:/^Read back/}).click();
-  await page.getByRole('button',{name:'Play Hindi',exact:true}).first().click();
+  await page.getByRole('button',{name:'Read aloud by operator',exact:true}).first().click();
   const first=page.locator('.readback article').first();
+  await expect(first.getByText('Acknowledged',{exact:true})).toHaveCount(0);
   await expect(first.locator('p span').nth(0)).toHaveAttribute('style',/background/);
   await page.evaluate(()=>{const w=window as any;w.oldUtterance=w.lastUtterance;w.lastUtterance.onend();});
   await expect(first.locator('p span').nth(1)).toHaveAttribute('style',/background/);

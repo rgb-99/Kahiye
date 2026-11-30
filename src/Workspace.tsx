@@ -330,7 +330,8 @@ export function Workspace(){
                   {voice.hindi&&<button className="button outline" onClick={()=>voice.play(s.id,s.text)}>{voice.playing===s.id?'Replay':'Play Hindi'}</button>}
                   {voice.browserHindi&&voice.localHindi&&<button className="subtle" onClick={()=>voice.play(s.id,s.text,true)}>Use local Hindi audio</button>}
                   {voice.playing===s.id&&<><button className="subtle" onClick={voice.pause}>{voice.paused?'Resume':'Pause'}</button><button className="subtle" onClick={voice.stopPlayback}>Stop playback</button></>}
-                  <button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'operator_read'})}>Read aloud by operator</button>
+                  <button className="button quiet" disabled={!voice.hindi} onClick={()=>voice.play(s.id,s.text)}>Read aloud by operator</button>
+                  {!voice.hindi&&<button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'operator_read'})}>Confirm I read this aloud manually</button>}
                   {voice.hindi&&<button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'tts'})}>Confirm after listening</button>}
                   {c.readBack[s.id]&&<span className="status reviewed">Acknowledged</span>}
                 </div>

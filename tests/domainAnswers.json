@@ -1,0 +1,90 @@
+[
+  {
+    "id": "domain-01",
+    "expected": {
+      "survivorCount": 2,
+      "domainIssues": [
+        "NAME_MATERIAL:mahesh:name",
+        "ID_MISSING:pooja"
+      ],
+      "finalReadiness": "needs_information",
+      "mustRetain": [
+        "Mahesh Kumar",
+        "Mahesh Chand",
+        "pooja"
+      ],
+      "mustNotInfer": [
+        "name conflict resolved",
+        "Pooja ID reviewed"
+      ],
+      "hindiAssertions": [
+        "कागज़ों में यह फर्क अभी बना हुआ है",
+        "पहचान का कागज़ अभी उपलब्ध नहीं है"
+      ]
+    }
+  },
+  {
+    "id": "domain-02",
+    "expected": {
+      "survivorCount": 3,
+      "groundTruth": {
+        "pooja.relationship": "sister"
+      },
+      "domainIssues": [
+        "MINOR_SIGNATORY_REVIEW:aman",
+        "DECLARATION_REVIEW:case"
+      ],
+      "finalReadiness": "needs_desk_review",
+      "changedFields": [
+        "members:pooja:relationship"
+      ],
+      "mustRetain": [
+        "kamla",
+        "aman",
+        "b-aman"
+      ],
+      "mustNotInfer": [
+        "Kamla legal guardianship established",
+        "minor needs no ID"
+      ],
+      "hindiAssertions": [
+        "रिश्ता अब बहन दर्ज है",
+        "हस्ताक्षर किसके होंगे"
+      ]
+    }
+  },
+  {
+    "id": "domain-03",
+    "expected": {
+      "survivorCount": 5,
+      "contextOnlyIds": [
+        "ravi"
+      ],
+      "domainIssues": [
+        "ADDRESS_MATERIAL:savitri:presentAddress",
+        "FAMILY_SNAPSHOT_REVIEW:ravi",
+        "R05:case"
+      ],
+      "resolvedByScript": [
+        "R05:case"
+      ],
+      "finalReadiness": "needs_desk_review",
+      "mustRetain": [
+        "DEMO House C-18",
+        "DEMO House C-81",
+        "mohan",
+        "geeta",
+        "ravi"
+      ],
+      "mustNotInfer": [
+        "Ravi is a current survivor",
+        "siblings legally entitled",
+        "current-address evidence satisfied"
+      ],
+      "hindiAssertions": [
+        "यह पुराना पता है",
+        "परिवार की सही सूची सेवा केंद्र से जाँचनी होगी"
+      ]
+    }
+  }
+]

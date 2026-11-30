@@ -13,7 +13,8 @@ const speechWindow = window as Window & {
 };
 const BrowserRecognition=speechWindow.SpeechRecognition??speechWindow.webkitSpeechRecognition;
 
-export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
+export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFinal:()=>void) {
+  const finalCallback=useRef(onFinal);finalCallback.current=onFinal;
   const active=useRef<Recognition|null>(null);
   const timer=useRef<number|undefined>(undefined);
   const finalTimer=useRef<number|undefined>(undefined);
@@ -24,6 +25,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
   const [status,setStatus]=useState('');
   const [playing,setPlaying]=useState('');
   const [paused,setPaused]=useState(false);
+  const [sentence,setSentence]=useState(-1);
   const [voices,setVoices]=useState(()=>window.speechSynthesis?.getVoices()??[]);
   const hindi=voices.find(v=>/^hi(?:-|$)/i.test(v.lang));
   useEffect(()=>{
@@ -47,6 +49,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
     utterance.current=null;
     window.speechSynthesis?.cancel();
     setPlaying('');
+    setSentence(-1);
     setPaused(false);
   }
   function cancelCapture(){
@@ -94,7 +97,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
         }
       }
       const text=finals.filter(Boolean).join(' ');
-      if(text)setText(previous=>previous.trimEnd()+(previous.trim()?'\n':'')+text);
+      if(text){setText(previous=>previous.trimEnd()+(previous.trim()?'\n':'')+text);finalCallback.current();}
       setInterim(draft.join(' '));
     };
     instance.onerror=e=>{
@@ -128,17 +131,20 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
     if(!hindi||!window.speechSynthesis)return;
     cancelCapture();
     stopPlayback();
-    const request=new SpeechSynthesisUtterance(text);
+    const sentences=text.split(/(?<=।)\s*/u).filter(Boolean);
+    function speak(index:number){
+    const request=new SpeechSynthesisUtterance(sentences[index]);
     utterance.current=request;
-    request.voice=hindi;
-    request.lang=hindi.lang;
+    request.voice=hindi!;
+    request.lang=hindi!.lang;
     request.rate=0.92;
     request.onstart=()=>{
       if(utterance.current!==request)return;
       window.clearTimeout(ttsTimer.current);
       setPlaying(id);
+      setSentence(index);
     };
-    request.onend=()=>{if(utterance.current===request)stopPlayback();};
+    request.onend=()=>{if(utterance.current===request){if(index+1<sentences.length)speak(index+1);else stopPlayback();}};
     request.onerror=()=>{
       if(utterance.current!==request)return;
       stopPlayback();
@@ -147,6 +153,8 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
     ttsTimer.current=window.setTimeout(()=>request.onerror?.({} as SpeechSynthesisErrorEvent),4500);
     setStatus('Starting Hindi audio…');
     window.speechSynthesis.speak(request);
+    }
+    if(sentences.length)speak(0);
   }
   function pause(){
     if(!playing)return;
@@ -159,5 +167,5 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void) {
     stopPlayback();
     setStatus('');
   }
-  return {supportsCapture:!!BrowserRecognition,hindi:!!hindi,listening,interim,status,playing,paused,startCapture,stopCapture,stopPlayback,play,pause,clear};
+  return {supportsCapture:!!BrowserRecognition,hindi:!!hindi,listening,interim,status,playing,sentence,paused,startCapture,stopCapture,stopPlayback,play,pause,clear};
 }

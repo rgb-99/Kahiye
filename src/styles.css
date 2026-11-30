@@ -52,6 +52,10 @@ h1{font-size:clamp(29px,4vw,45px);letter-spacing:-.045em;line-height:1.12;margin
 .fixtures>strong{padding:0 7px 0 0}
 .fixtures button{flex:1;text-align:left;min-width:135px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#fff}
 .fixtures button:hover{border-color:var(--green)}
+details.fixtures{display:block}
+details.fixtures button{display:block;width:100%;margin-top:8px;white-space:normal}
+.roster li{flex-wrap:wrap}
+.trial details label{display:block;margin:8px 0}
 .fixtures span{display:block;font-size:12px;font-weight:740}
 .fixtures small{display:block;color:var(--muted);font-size:11px}
 .layout{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(275px,1fr);gap:16px;align-items:start}

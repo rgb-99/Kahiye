@@ -1,8 +1,10 @@
 {
-  "baselineCommit": "f8a8389",
-  "runAt": "2026-11-30T10:50:55.022Z",
-  "passed": 9,
-  "failed": 15,
+  "testedCommit": "c899cedead0f6b03219f4bfdeafae8052c74a0fa",
+  "workingTreeModified": true,
+  "sourceSha256": "8a4bbe37d9045199b13c2803adb2379373c328e5a17fbd3c7f427f19cde01edf",
+  "runAt": "2026-11-30T12:02:45.560Z",
+  "passed": 24,
+  "failed": 0,
   "results": [
     {
       "id": "A01",
@@ -32,68 +34,57 @@
     {
       "id": "A06",
       "requirement": "Compound input with unresolved content must not silently partially commit",
-      "result": "FAIL",
-      "detail": "Missing expected exception: Observed: valid operation commits while unresolved instruction is skipped"
+      "result": "PASS"
     },
     {
       "id": "A07",
       "requirement": "Explicit deceased label must not update applicant when wrong tab is selected",
-      "result": "FAIL",
-      "detail": "Observed: Deceased label becomes an applicant update\n\n1 !== 0\n"
+      "result": "PASS"
     },
     {
       "id": "A08",
       "requirement": "Negative age must not be incorporated into a confirmed name",
-      "result": "FAIL",
-      "detail": "[{\"kind\":\"person\",\"role\":\"applicant\",\"name\":\"Asha Sen, age: -5\",\"approximate\":false}]\n\n1 !== 0\n"
+      "result": "PASS"
     },
     {
       "id": "A09",
       "requirement": "Unrecognized trailing content must not become part of a confirmed name",
-      "result": "FAIL",
-      "detail": "[{\"kind\":\"person\",\"role\":\"applicant\",\"name\":\"Asha Sen, age: 46, do not include her son\",\"approximate\":false}]\n\n1 !== 0\n"
+      "result": "PASS"
     },
     {
       "id": "A10",
       "requirement": "Changing relationship invalidates family-list completeness",
-      "result": "FAIL",
-      "detail": "Expected values to be strictly equal:\n\ntrue !== false\n"
+      "result": "PASS"
     },
     {
       "id": "A11",
       "requirement": "Minor requires a specific representative/signatory review beyond generic confirmations",
-      "result": "FAIL",
-      "detail": "Observed: 16-year-old has no representative data, but case is prepared"
+      "result": "PASS"
     },
     {
       "id": "A12",
       "requirement": "Missing survivor age must appear as an unresolved required detail",
-      "result": "FAIL",
-      "detail": "Observed: unknown member age does not block or create a question"
+      "result": "PASS"
     },
     {
       "id": "A13",
       "requirement": "Changing current address invalidates previously reviewed address evidence",
-      "result": "FAIL",
-      "detail": "Observed: address evidence with no observation remains reviewed for changed address"
+      "result": "PASS"
     },
     {
       "id": "A14",
       "requirement": "Changing applicant identity invalidates prior identity and signatory reviews",
-      "result": "FAIL",
-      "detail": "Observed: old ID and desk reviews survive applicant replacement"
+      "result": "PASS"
     },
     {
       "id": "A15",
       "requirement": "Unknown identity-document categories require acceptance review",
-      "result": "FAIL",
-      "detail": "Observed: arbitrary label marked identity satisfies R02"
+      "result": "PASS"
     },
     {
       "id": "A16",
       "requirement": "Pending read-back questions are understandable Hindi, not English text under lang=hi",
-      "result": "FAIL",
-      "detail": "The input was expected to not match the regular expression /What identity evidence|Confirm declaration|Permanent address proof/. Input:\n\n'कुछ जानकारी या कागज़ की जाँच बाकी है। Permanent address proof। What permanent address evidence is available for Reena Devi? Signed declaration evidence। What declaration evidence is available for Reena Devi? Identity proof · Aman Kumar। What identity evidence is available for Aman Kumar? declaration template। Confirm declaration template and the applicable requirements with the service desk. signatory। Confirm signatory and the applicable requirements with the service desk. signature। Confirm signature and the applicable requirements with the service desk. desk formalities। Confirm desk formalities and the applicable requirements with the service desk.'\n"
+      "result": "PASS"
     },
     {
       "id": "A17",
@@ -118,26 +109,22 @@
     {
       "id": "A21",
       "requirement": "Required Hindi relation correction resolves Devanagari input against Latin fixture names",
-      "result": "FAIL",
-      "detail": "[\"पूजा महेश की बेटी नहीं, बहन है\"]\n\n0 !== 1\n"
+      "result": "PASS"
     },
     {
       "id": "A22",
       "requirement": "Age correction for an existing survivor is supported without adding a duplicate",
-      "result": "FAIL",
-      "detail": "[\"Change Pooja age to 33\"]\n\n0 !== 1\n"
+      "result": "PASS"
     },
     {
       "id": "A23",
       "requirement": "Fuzzy spelling variants are distinguished from substantive name conflict",
-      "result": "FAIL",
-      "detail": "The input did not match the regular expression /variant|similarity|spelling_warning/i. Input:\n\n'{\"id\":\"Conflict:51992183-9b13-4704-bfcd-6ddd18d4cb18:name\",\"rule\":\"Conflict\",\"label\":\"Asha Sen · name\",\"status\":\"conflicted\",\"question\":\"Second identity: Aasha Sen • Recorded case: Asha Sen. If the documents really differ, retain both and confirm at the desk.\",\"source\":\"https://dmnorthwest.delhi.gov.in/service/legal-heir-certificate/\"}'\n"
+      "result": "PASS"
     },
     {
       "id": "A24",
       "requirement": "Predeceased contextual relative is representable without becoming a survivor",
-      "result": "FAIL",
-      "detail": "Observed: no contextual/deceased-relative model"
+      "result": "PASS"
     }
   ]
 }

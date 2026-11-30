@@ -1,5 +1,7 @@
 # Kahiye: Repair and Completion Plan After Code Audit
 
+Implementation status, 30 November: WP1–WP5 core repairs and automated WP6 verification are implemented. See [verification evidence](./VERIFICATION.md) for actual results and remaining physical-speech/fresh-clone checks. Live LLM and native Wispr API integration remain explicitly optional/deferred; [Wispr integration](./WISPR_INTEGRATION.md) documents the working desktop path and approval-gated API.
+
 Baseline: teammate application `f8a8389` · 30 November 2026, approximately 16:30 IST.
 Evidence: [Technical Audit](./TECHNICAL_AUDIT.md), [domain results](./AUDIT_DOMAIN_RESULTS.json), [browser results](./AUDIT_BROWSER_RESULTS.json).
 

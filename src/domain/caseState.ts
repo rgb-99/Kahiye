@@ -28,7 +28,7 @@ export type SurvivingMember = {
 export type SourceSegment = {
   id: string;
   section: 'applicant' | 'deceased' | 'members' | 'documents' | 'purpose_address';
-  inputMethod: 'typed' | 'browser_voice' | 'external_dictation' | 'fixture';
+  inputMethod: 'typed' | 'browser_voice' | 'external_dictation' | 'mixed' | 'fixture';
   text: string;
   capturedAt: string;
 };

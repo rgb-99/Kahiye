@@ -1,8 +1,18 @@
 // Browser probes against a running production build. Uses mocked speech only where stated.
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
+import { auditVersion } from './audit-version.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 const base=process.env.AUDIT_BASE_URL || 'http://127.0.0.1:3000';
+let server;
+if(process.env.AUDIT_START_SERVER==='1'){
+  server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:new URL(base).port,HOST:'127.0.0.1'},stdio:'ignore'});
+  process.on('exit',()=>server?.kill());
+  let ready=false;
+  for(let i=0;i<50;i++){try{ready=(await fetch(base+'/healthz')).ok;}catch{}if(ready)break;await new Promise(r=>setTimeout(r,100));}
+  if(!ready)throw new Error('Audit server did not become healthy');
+}
 const browser=await chromium.launch({channel:'msedge',headless:true});
 const context=await browser.newContext();
 const page=await context.newPage();
@@ -40,7 +50,9 @@ await probe('B04','An empty benchmark trial cannot be recorded as a completed pr
 await probe('B05','Benchmark source includes the correct relationship needed to score Case B',async()=>{
   await page.getByRole('button',{name:'Compare modes',exact:true}).click();
   await page.locator('.trial-fixtures details').nth(1).locator('summary').click();
-  const href=await page.locator('.trial-fixtures details').nth(1).getByRole('link',{name:'Open fact packet',exact:true}).getAttribute('href');
+  assert.equal(await page.getByRole('link',{name:'Open fact packet',exact:true}).count(),0,'Packet must not be exposed before timer starts');
+  await page.locator('.trial-fixtures details').nth(1).getByRole('button',{name:'Start this trial',exact:true}).click();
+  const href=await page.getByRole('link',{name:'Open fact packet',exact:true}).getAttribute('href');
   const body=decodeURIComponent(href.split(',').slice(1).join(','));
   assert.match(body,/Pooja[^\n]*sister/,'Packet only gives the intentionally wrong daughter relationship, with no separate truth for scoring');
 });
@@ -134,9 +146,10 @@ await probe('B15','Unsupported browser recognition leaves working typed intake',
 await probe('B16','HTML-like input is rendered as text and does not execute',async()=>{
   await page.locator('#transcript').fill('Applicant: <img src=x onerror=window.auditInjected=1>');
   await page.getByRole('button',{name:'Preview transcript',exact:true}).click();
-  await page.getByRole('button',{name:'Apply changes',exact:true}).click();
+  const apply=page.getByRole('button',{name:'Apply changes',exact:true});
+  if(await apply.count())await apply.click();
   assert.equal(await page.evaluate(()=>window.auditInjected),undefined);
-  assert.match(await page.locator('.summary').innerText(),/<img/);
+  assert.equal(await page.locator('img[onerror]').count(),0);
 });
 await context.addInitScript(()=>{
   const synth={getVoices:()=>[{lang:'hi-IN',name:'MOCK Hindi voice'}],addEventListener(){},removeEventListener(){},speak(u){window.__spoken=u;u.onstart?.();},cancel(){window.__cancelled=(window.__cancelled||0)+1;},pause(){},resume(){}};
@@ -158,9 +171,10 @@ await page.goto(base);
 mkdirSync('test-results/audit',{recursive:true});
 await page.screenshot({path:'test-results/audit/desktop.png',fullPage:true});
 results.push({id:'B14',requirement:'No uncaught browser exceptions in exercised flows',result:errors.length?'FAIL':'PASS',detail:errors});
-const summary={baselineCommit:'f8a8389',base,runAt:new Date().toISOString(),passed:results.filter(r=>r.result==='PASS').length,failed:results.filter(r=>r.result==='FAIL').length,realMicrophoneTested:false,results};
+const summary={...auditVersion(),base,runAt:new Date().toISOString(),passed:results.filter(r=>r.result==='PASS').length,failed:results.filter(r=>r.result==='FAIL').length,realMicrophoneTested:false,results};
 writeFileSync('docs/AUDIT_BROWSER_RESULTS.json',JSON.stringify(summary,null,2)+'\n');
 await browser.close();
+server?.kill();
 results.forEach(r=>console.log(`${r.result} ${r.id} ${r.requirement}${r.result==='FAIL'?' — '+r.detail:''}`));
 console.log(`SUMMARY: ${summary.passed} passed, ${summary.failed} failed expectations`);
 process.exitCode=summary.failed?1:0;

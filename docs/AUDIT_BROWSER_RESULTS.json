@@ -1,9 +1,11 @@
 {
-  "baselineCommit": "f8a8389",
-  "base": "http://127.0.0.1:3000",
-  "runAt": "2026-11-30T10:55:43.994Z",
-  "passed": 11,
-  "failed": 6,
+  "testedCommit": "c899cedead0f6b03219f4bfdeafae8052c74a0fa",
+  "workingTreeModified": true,
+  "sourceSha256": "8a4bbe37d9045199b13c2803adb2379373c328e5a17fbd3c7f427f19cde01edf",
+  "base": "http://127.0.0.1:3014",
+  "runAt": "2026-11-30T12:03:42.113Z",
+  "passed": 17,
+  "failed": 0,
   "realMicrophoneTested": false,
   "results": [
     {
@@ -14,32 +16,27 @@
     {
       "id": "B02",
       "requirement": "Wrong-tab deceased label cannot overwrite applicant in actual UI",
-      "result": "FAIL",
-      "detail": "UI offers applicant mutation from explicitly deceased input\n\n1 !== 0\n"
+      "result": "PASS"
     },
     {
       "id": "B03",
       "requirement": "Direct Read back navigation prepares relationship correction context",
-      "result": "FAIL",
-      "detail": "Read back retains Applicant section; valid correction is rejected\n\n0 !== 1\n"
+      "result": "PASS"
     },
     {
       "id": "B04",
       "requirement": "An empty benchmark trial cannot be recorded as a completed preparation",
-      "result": "FAIL",
-      "detail": "Finish is enabled for a completely empty case"
+      "result": "PASS"
     },
     {
       "id": "B05",
       "requirement": "Benchmark source includes the correct relationship needed to score Case B",
-      "result": "FAIL",
-      "detail": "Packet only gives the intentionally wrong daughter relationship, with no separate truth for scoring"
+      "result": "PASS"
     },
     {
       "id": "B06",
       "requirement": "Guided entry can explicitly clear a previously recorded optional age",
-      "result": "FAIL",
-      "detail": "Clearing the input silently restores old age 46\n\n'46' !== ''\n"
+      "result": "PASS"
     },
     {
       "id": "B07",
@@ -74,8 +71,7 @@
     {
       "id": "B13",
       "requirement": "Manual typing after voice capture is tracked as typed fallback",
-      "result": "FAIL",
-      "detail": "Manual typing remains labeled Browser voice after empty capture"
+      "result": "PASS"
     },
     {
       "id": "B15",

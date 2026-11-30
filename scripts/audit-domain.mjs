@@ -1,6 +1,7 @@
-// Review probes for teammate commit f8a8389. No application behavior is changed.
+// Regression probes for the audited failures. Tests never mutate application source.
 // Run with Node 24: node scripts/audit-domain.mjs
 import assert from 'node:assert/strict';
+import { auditVersion } from './audit-version.mjs';
 import { writeFileSync } from 'node:fs';
 import { newCase, manualProposal, parseSection, applyProposal, undoCase } from '../src/domain/workflow.ts';
 import { checksFor, readiness, readbackFor, packetFor } from '../src/domain/review.ts';
@@ -112,7 +113,7 @@ probe('A24','Predeceased contextual relative is representable without becoming a
   const c=loadFixture('B'); assert.ok('familyContext' in c,'Observed: no contextual/deceased-relative model');
 });
 
-const summary={baselineCommit:'f8a8389',runAt:new Date().toISOString(),passed:results.filter(r=>r.result==='PASS').length,failed:results.filter(r=>r.result==='FAIL').length,results};
+const summary={...auditVersion(),runAt:new Date().toISOString(),passed:results.filter(r=>r.result==='PASS').length,failed:results.filter(r=>r.result==='FAIL').length,results};
 writeFileSync(new URL('../docs/AUDIT_DOMAIN_RESULTS.json',import.meta.url),JSON.stringify(summary,null,2)+'\n');
 for(const r of results) console.log(`${r.result} ${r.id} ${r.requirement}${r.result==='FAIL'?' — '+r.detail:''}`);
 console.log(`SUMMARY: ${summary.passed} passed, ${summary.failed} failed expectations`);

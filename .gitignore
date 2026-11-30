@@ -3,3 +3,8 @@ dist/
 .env
 playwright-report/
 test-results/
+
+.env.*
+!.env.example
+
+.verification/

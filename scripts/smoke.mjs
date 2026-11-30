@@ -1,0 +1,12 @@
+const base=process.env.SMOKE_BASE_URL||'http://localhost:3000';
+const get=async path=>fetch(base+path,{signal:AbortSignal.timeout(10000)});
+const root=await get('/');const html=await root.text();
+if(!root.ok||!html.includes('Kahiye')||!html.includes('id="root"'))throw new Error('Main workspace entry point missing');
+const assets=[...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css))"/g)].map(m=>m[1]);
+if(!assets.length)throw new Error('No compiled application assets');
+for(const path of assets)if(!(await get(path)).ok)throw new Error('Missing asset '+path);
+const health=await get('/api/health');if(!health.ok||(await health.json()).app!=='kahiye')throw new Error('Health failed');
+const caps=await (await get('/api/capabilities')).json();
+if(!caps.local||caps.live)throw new Error('Unexpected runtime capabilities');
+const missing=await get('/api/not-a-real-endpoint');if(missing.status!==404||(await missing.json()).error!=='unknown_endpoint')throw new Error('API 404 contract failed');
+console.log(JSON.stringify({base,workspace:true,assets:assets.length,health:true,local:true,live:false,keyConfigured:caps.keyConfigured}));

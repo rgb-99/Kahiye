@@ -1,0 +1,102 @@
+{
+  "baselineCommit": "f8a8389",
+  "base": "http://127.0.0.1:3000",
+  "runAt": "2026-11-30T10:55:43.994Z",
+  "passed": 11,
+  "failed": 6,
+  "realMicrophoneTested": false,
+  "results": [
+    {
+      "id": "B01",
+      "requirement": "Production root serves interactive Kahiye workspace",
+      "result": "PASS"
+    },
+    {
+      "id": "B02",
+      "requirement": "Wrong-tab deceased label cannot overwrite applicant in actual UI",
+      "result": "FAIL",
+      "detail": "UI offers applicant mutation from explicitly deceased input\n\n1 !== 0\n"
+    },
+    {
+      "id": "B03",
+      "requirement": "Direct Read back navigation prepares relationship correction context",
+      "result": "FAIL",
+      "detail": "Read back retains Applicant section; valid correction is rejected\n\n0 !== 1\n"
+    },
+    {
+      "id": "B04",
+      "requirement": "An empty benchmark trial cannot be recorded as a completed preparation",
+      "result": "FAIL",
+      "detail": "Finish is enabled for a completely empty case"
+    },
+    {
+      "id": "B05",
+      "requirement": "Benchmark source includes the correct relationship needed to score Case B",
+      "result": "FAIL",
+      "detail": "Packet only gives the intentionally wrong daughter relationship, with no separate truth for scoring"
+    },
+    {
+      "id": "B06",
+      "requirement": "Guided entry can explicitly clear a previously recorded optional age",
+      "result": "FAIL",
+      "detail": "Clearing the input silently restores old age 46\n\n'46' !== ''\n"
+    },
+    {
+      "id": "B07",
+      "requirement": "Local fixture flow needs no external network",
+      "result": "PASS"
+    },
+    {
+      "id": "B08",
+      "requirement": "Case does not persist in browser web storage and refresh clears it",
+      "result": "PASS"
+    },
+    {
+      "id": "B09",
+      "requirement": "Print packet retains missing evidence and draft warning",
+      "result": "PASS"
+    },
+    {
+      "id": "B10",
+      "requirement": "Small screen stays within viewport",
+      "result": "PASS"
+    },
+    {
+      "id": "B11",
+      "requirement": "Mock ASR duplicate finals are deduplicated",
+      "result": "PASS"
+    },
+    {
+      "id": "B12",
+      "requirement": "Mock stale ASR callback after clear cannot leak previous case text",
+      "result": "PASS"
+    },
+    {
+      "id": "B13",
+      "requirement": "Manual typing after voice capture is tracked as typed fallback",
+      "result": "FAIL",
+      "detail": "Manual typing remains labeled Browser voice after empty capture"
+    },
+    {
+      "id": "B15",
+      "requirement": "Unsupported browser recognition leaves working typed intake",
+      "result": "PASS"
+    },
+    {
+      "id": "B16",
+      "requirement": "HTML-like input is rendered as text and does not execute",
+      "result": "PASS"
+    },
+    {
+      "id": "B17",
+      "requirement": "Mock Hindi playback selects Hindi and stops before a correction preview",
+      "result": "PASS"
+    },
+    {
+      "id": "B14",
+      "requirement": "No uncaught browser exceptions in exercised flows",
+      "result": "PASS",
+      "detail": []
+    }
+  ]
+}

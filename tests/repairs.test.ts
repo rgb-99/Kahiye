@@ -8,6 +8,17 @@ import { spellingClass } from '../src/domain/evidence.ts';
 const put=(c:Case,op:Operation)=>applyProposal(c,manualProposal(c,'members',op,JSON.stringify(op)));
 
 describe('audited mutation regressions',()=>{
+  it.each(['पूजा महेश की बहन है, बेटी नहीं।','पूजा महेश की बहन है बेटी नहीं।','पूजा महेश की बहन हैं, बेटी नहीं हैं।','Pooja Mahesh ki behen hai, beti nahin.'])('supports the Hindi desired-first correction: %s',text=>{
+    const c=loadFixture('B');const p=parseSection(c,'members',text,'external_dictation');expect(p.clarifications).toEqual([]);
+    const n=applyProposal(c,p);expect(n.survivingMembers.at(-1)?.relationship.value).toBe('sister');expect(n.documents).toEqual(c.documents);expect(n.survivingMembers).toHaveLength(5);
+  });
+  it('explains missing case context for the reported Hindi input without inventing people',()=>{
+    const c=newCase();const p=parseSection(c,'members','पूजा महेश की बहन है, बेटी नहीं।','typed');
+    expect(p.operations).toHaveLength(0);expect(p.clarifications.join(' ')).toContain('Load a case first');expect(c.people).toEqual({});
+  });
+  it.each(['पूजा महेश की बहन है, बहन नहीं।','पूजा महेश की बहन है, बेटी नहीं और अमन हटाओ।','पूजा रमेश की बहन है, बेटी नहीं।'])('rejects unsafe Hindi correction: %s',text=>{
+    expect(parseSection(loadFixture('B'),'members',text,'typed').operations).toHaveLength(0);
+  });
   it.each(["Pooja is Mahesh's sister not daughter.","Pooja is Mahesh’s sister, not daughter."])('accepts the reported Wispr correction without depending on punctuation: %s',text=>{
     const c=loadFixture('B');const p=parseSection(c,'members',text,'external_dictation');
     expect(p.clarifications).toEqual([]);const n=applyProposal(c,p);

@@ -1,5 +1,21 @@
 import {test,expect} from '@playwright/test';
 
+test('reported Hindi phrasing gives context guidance when empty and corrects a loaded case',async({page})=>{
+  await page.goto('/');await page.getByRole('button',{name:/^Read back/}).click();
+  await page.locator('#transcript').fill('पूजा महेश की बहन है, बेटी नहीं।');
+  await page.getByRole('button',{name:'Preview transcript'}).click();
+  await expect(page.getByText(/Load a case first/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Apply changes',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:/B · Family correction/}).click();
+  await page.getByRole('button',{name:'Discard case',exact:true}).click();
+  await page.getByRole('button',{name:/^Read back/}).click();
+  await page.locator('#transcript').fill('पूजा महेश की बहन है, बेटी नहीं।');
+  await page.getByRole('button',{name:'Preview transcript'}).click();
+  await page.getByRole('button',{name:'Apply changes',exact:true}).click();
+  await expect(page.getByLabel('Relationship for Pooja Verma')).toHaveValue('sister');
+  await expect(page.locator('.summary')).toContainText('5 recorded');
+});
+
 test('reported Wispr sentence works without a comma before not',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:/B · Family correction/}).click();

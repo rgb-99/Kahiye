@@ -123,8 +123,15 @@ export function parseSection(state:Case, section:SourceSegment['section'], origi
       }
     } else if (section==='members') {
       const correction=line.match(/^(?:correct\s+)?(.+?)\s+(?:is|का रिश्ता)\s+(?:deceased(?:'s)?\s+|(?:[^ ]+)'s\s+|मृतक की\s+)?([^,]+?)(?:,?\s+not\s+([^,]+))?$/iu);
-      const hindi=line.match(/^([^ ]+)\s+([^ ]+)\s+(?:की|का|के|ki|ka|ke)\s+(.+?)\s+(?:नहीं|nahin|nahi)\s*[,،]?\s+([^ ]+)\s+(?:है|hai)[.!]?$/iu);
+      const hindiReverse=line.match(/^([^ ]+)\s+([^ ]+)\s+(?:की|का|के|ki|ka|ke)\s+(.+?)\s+(?:नहीं|nahin|nahi)\s*[,،]?\s+([^ ]+)\s+(?:है|हैं|hai|hain)$/iu);
+      const hindiForward=line.match(/^([^ ]+)\s+([^ ]+)\s+(?:की|का|के|ki|ka|ke)\s+([^ ,،]+)\s+(?:है|हैं|hai|hain)\s*[,،]?\s*([^ ,،]+)\s+(?:नहीं|nahin|nahi)(?:\s+(?:है|हैं|hai|hain))?$/iu);
+      // Normalize both natural orders to [subject, owner, rejected relation, desired relation].
+      const hindi=hindiReverse??(hindiForward?[line,hindiForward[1],hindiForward[2],hindiForward[4],hindiForward[3]]:null);
       if (correction || hindi) {
+        if(!state.deceased.personId||!state.survivingMembers.length){
+          proposal.clarifications.push('पहले केस लोड करें या मृतक और परिवार के सदस्य दर्ज करें। अभी बदलने के लिए कोई सदस्य नहीं है। Load a case first (for this demo, B · Family correction); there is no existing family member to correct.');
+          continue;
+        }
         const desired=relationEnding(hindi?.[4] ?? correction![2]);
         const rejectedText=hindi?.[3] ?? correction?.[3];
         const rejected=rejectedText?relationEnding(rejectedText):undefined;

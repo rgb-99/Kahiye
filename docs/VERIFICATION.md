@@ -37,6 +37,10 @@ The final application source commit is `8e5a8db`; subsequent release-evidence co
 
 ## Physical speech checks
 
+### Hindi input report, approximately 18:55 IST
+
+The user supplied `पूजा महेश की बहन है, बेटी नहीं।` in an empty case. Two independent issues were identified: no existing members to mutate, and the parser only supported the reverse Hindi order (`बेटी नहीं, बहन है`). The parser now supports both orders, optional commas and common `है/हैं` forms. It validates positive and negated relationships, preserves unique-person matching and owner checks, and gives a bilingual load-case explanation when the case is empty. This is bounded Hindi grammar support, not general Hindi conversation understanding. Unit tests cover the exact phrase, variants and unsafe negations; browser coverage tests both empty and loaded-case behavior.
+
 ### User device report, approximately 18:31 IST
 
 Repair verification: 30 unit tests and 10 Playwright browser scenarios passed, including the exact comma-free transcript. Strict type checking and production build passed; Docker was rebuilt on port 3000. These results supersede the earlier unit/browser totals above for this patch. The fresh-clone results above remain evidence for the earlier `8e5a8db` release, not a new fresh-clone claim for this repair.

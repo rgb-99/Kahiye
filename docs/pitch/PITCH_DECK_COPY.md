@@ -62,16 +62,18 @@ Local rules check entered document observations, missing evidence and conflictin
 **3**
 
 **Hear & correct**
-Play plain Hindi. Dictate a supported correction; preview and apply it to the right person without replacing the case.
+Play plain Hindi. Preview and apply the correction to the right person.
+
+**“पूजा महेश की बहन है, बेटी नहीं।”**Before: daughter. After reviewed correction: sister.
 
 **4**
 
 **Prepare the packet**
-Copy application fields, a declaration draft and next steps. Outstanding checks remain attached to the draft.
+Copy fields, a declaration draft and next steps, with unresolved checks.
 
-“पूजा महेश की बहन है, बेटी नहीं।” Before: daughter. After reviewed correction: sister.
+**Packet example**Draft — needs desk review
 
-**Preparation packet · example** Draft — needs desk review Outstanding check: deceased name conflict — “Mahesh Kumar” / “Mahesh Chand”.
+Outstanding check: deceased name conflict — “Mahesh Kumar” / “Mahesh Chand”.
 
 *Prepare with the family. Keep unresolved evidence visible for the service desk.*
 
@@ -81,12 +83,12 @@ Copy application fields, a declaration draft and next steps. Outstanding checks 
 
 # The family becomes part of the final check.
 
+**A spelling clash is a question to resolve—not a name to silently “fix.”**
+
 **Why the loop matters**
 Dictation reduces the translation burden. Hindi read-back gives the applicant another way to inspect the facts.
 
 **Our differentiator:** connect each correction to an existing person, preserve document conflicts, and re-check affected facts.
-
-A spelling clash is a question to resolve—not a name to silently “fix.”
 
 **Working prototype**
 
@@ -128,7 +130,7 @@ A spelling clash is a question to resolve—not a name to silently “fix.”
 
 ## Slide 6 — 05 / THIRD-PARTY DEPENDENCIES & RESILIENCE
 
-# Reliable by design. No paid AI API required.
+# Reliable by design. No paid model API required.
 
 Wired into this build | Cost / availability risk → response |
 
@@ -142,7 +144,7 @@ Wired into this build | Cost / availability risk → response |
 
 **React + Vite / Express / Node 24** One Docker container, port 3000 | Hosting and maintenance remain; a running local deployment can use typed input, rules and local audio without internet. |
 
-**API-independent core:** extraction, checks and local Hindi audio incur no third-party AI/TTS API fees. Hosting costs remain. Broader OpenAI/Gemini parsing is planned, not enabled in this build.
+**API-independent core:** extraction, checks and local Hindi audio incur no third-party AI/TTS API fees. Hosting costs remain. Broader  OpenAI/Gemini parsing is planned, not enabled in this build.
 
 *Case state: tab memory. Local TTS: server memory. Browser/Wispr voice may need internet and send audio to providers.*
 

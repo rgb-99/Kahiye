@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "epoch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "segment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "applicant",
+            "deceased",
+            "members",
+            "documents",
+            "purpose_address"
+          ]
+        },
+        "inputMethod": {
+          "type": "string",
+          "enum": [
+            "typed",
+            "browser_voice",
+            "external_dictation",
+            "fixture"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "inputMethod",
+        "text",
+        "capturedAt"
+      ],
+      "additionalProperties": false
+    },
+    "operations": {
+      "minItems": 1,
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "person"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "applicant",
+                  "deceased"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 130
+              },
+              "approximate": {
+                "type": "boolean"
+              },
+              "dob": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              }
+            },
+            "required": [
+              "kind",
+              "role",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "member"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "age": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 130
+              },
+              "approximate": {
+                "type": "boolean"
+              },
+              "dob": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "relationship": {
+                "type": "string",
+                "enum": [
+                  "wife",
+                  "husband",
+                  "son",
+                  "daughter",
+                  "mother",
+                  "father",
+                  "brother",
+                  "sister",
+                  "other"
+                ]
+              },
+              "applicant": {
+                "type": "boolean"
+              },
+              "disputed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "name",
+              "relationship"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "relationship"
+              },
+              "personId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "relationship": {
+                "type": "string",
+                "enum": [
+                  "wife",
+                  "husband",
+                  "son",
+                  "daughter",
+                  "mother",
+                  "father",
+                  "brother",
+                  "sister",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "personId",
+              "relationship"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "details"
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "presentAddress": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "permanentAddress": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "citizenship": {
+                "type": "string",
+                "enum": [
+                  "indian",
+                  "other",
+                  "uncertain"
+                ]
+              },
+              "delhiResidence": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "document"
+              },
+              "personId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "document": {
+                "type": "string",
+                "enum": [
+                  "identity",
+                  "present address",
+                  "permanent address",
+                  "death certificate",
+                  "photo",
+                  "declaration",
+                  "additional list"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "observedField": {
+                "type": "string",
+                "enum": [
+                  "name",
+                  "dob",
+                  "deathDate",
+                  "presentAddress",
+                  "permanentAddress"
+                ]
+              },
+              "observedValue": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "missing",
+                  "reported_available",
+                  "operator_reviewed"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "personId",
+              "document",
+              "label",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "remove"
+              },
+              "personId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "kind",
+              "personId"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "amend"
+              },
+              "documentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "kind",
+              "documentId",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "document-status"
+              },
+              "documentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "missing",
+                  "reported_available",
+                  "operator_reviewed"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "documentId",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "rule-review"
+              },
+              "check": {
+                "type": "string",
+                "enum": [
+                  "declaration template",
+                  "signatory",
+                  "signature",
+                  "desk formalities"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "uncertain"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "kind",
+              "check",
+              "outcome",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4000
+      }
+    }
+  },
+  "required": [
+    "id",
+    "epoch",
+    "revision",
+    "segment",
+    "operations",
+    "clarifications"
+  ],
+  "additionalProperties": false
+}

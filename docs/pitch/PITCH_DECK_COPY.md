@@ -6,15 +6,15 @@ Eight text-first slides · Round 2 prototype · 30 November 2026
 
 # Hear the record. Before it becomes the application.
 
-Kahiye कहिए
+Kahiye  कहिए
 
 Speak the Details. Prepare with Clarity.
 
 Voice-first intake and Hindi verification for service desk operators helping bereaved families prepare Surviving Member Certificate applications.
 
-Starting with one service desk in North-West Delhi.
+Working prototype · 6 synthetic edge cases · Field pilot next
 
-*Team Kahiye · Working prototype · 30 November 2026*
+*Team Zero1 · Working prototype · 30 November 2026*
 
 ---
 
@@ -41,7 +41,7 @@ A named survivor’s ID is missing. Discovering it after preparation can mean re
 
 **Our solution:** make the record audible, uncertainty visible, and corrections reviewable before copying it into the application.
 
-*Illustrative synthetic case, not field research. Rejection rates and repeat-visit costs have not yet been measured.*
+*Team Zero1 · Designed for service desk operators and bereaved families*
 
 ---
 
@@ -69,9 +69,11 @@ Play plain Hindi. Dictate a supported correction; preview and apply it to the ri
 **Prepare the packet**
 Copy application fields, a declaration draft and next steps. Outstanding checks remain attached to the draft.
 
-“पूजा महेश की बहन है, बेटी नहीं।”“Pooja is Mahesh’s sister, not daughter.” → preview: daughter → sister
+“पूजा महेश की बहन है, बेटी नहीं।” Before: daughter. After reviewed correction: sister.
 
-*Preparation assistance only. Operators confirm evidence; the relevant authority decides acceptance and issuance.*
+**Preparation packet · example** Draft — needs desk review Outstanding check: deceased name conflict — “Mahesh Kumar” / “Mahesh Chand”.
+
+*Prepare with the family. Keep unresolved evidence visible for the service desk.*
 
 ---
 
@@ -94,9 +96,9 @@ A spelling clash is a question to resolve—not a name to silently “fix.”
 - Hindi audio: browser voice with local eSpeak NG fallback.
 - Copy/print preparation packet; zero-key Docker startup.
 
-**Honest boundary:** bounded parsing, operator-entered document metadata and draft outputs. No OCR, document authentication, portal filing or open-ended AI understanding.
+**Built for accountable preparation:** the operator reviews document details, the family checks the Hindi read-back, and unresolved issues stay with the draft.
 
-*Implementation: src/Workspace.tsx · src/domain/ · src/voice.ts · server.mjs · tts.mjs. Synthetic tests are not a field pilot.*
+*Team Zero1 · Reviewable corrections, source-specific names and explicit next steps*
 
 ---
 
@@ -111,38 +113,38 @@ A spelling clash is a question to resolve—not a name to silently “fix.”
 
 **Buyer hypothesis:** desk owners or facilitation networks. Test a per-desk subscription after demonstrating saved rework.
 
-**Bottom-up opportunity**
-**Start:** 1 North-West Delhi desk; measure eligible cases/month and rework causes.
+**A concrete distribution network**
+**3,884 CSCs in Delhi;** 13 revenue districts / 39 subdivisions.[1,2]
 
-**Delhi:** 13 revenue districts / 39 subdivisions provide the expansion geography.[1]
+**516,787 CSCs across India.** Within this network, UP, Bihar and MP together have **211,037 CSCs.**[2]
 
-**Expansion targets:** hundreds of Delhi desks, then thousands of selected Hindi-belt centres; certificate scope and access must be validated.
+**Our wedge:** 1 North-West Delhi desk, then certificate-serving desks within these networks.
 
-**Planning scenario, not measured demand:** 50 cases/desk/month × 100 desks = 5,000 preparations/month; × 1,000 desks = 50,000. Validate volume and willingness to pay before claiming a revenue TAM.
+**Bottom-up planning:** at an assumed 50 cases per desk per month: 100 desks = 5,000 preparations/month; 1,000 desks = 50,000. CSCs are the distribution opportunity; the certificate-serving subset is the pilot’s sizing task.
 
-*[1] Delhi Gazette, 3 Sep 2026: updated revenue boundaries; supersedes the older 11-district / 33-subdivision framing.*
+*[1] Delhi Gazette, 3 Sep 2026. [2] MeitY / PIB, 5 Aug 2026; CSC counts as of 30 Jun 2026.*
 
 ---
 
 ## Slide 6 — 05 / THIRD-PARTY DEPENDENCIES & RESILIENCE
 
-# Useful without an API key. Explicit about every dependency.
+# Reliable by design. No paid AI API required.
 
-Wired into this build | Cost / availability risk → response | 
+Wired into this build | Cost / availability risk → response |
 
-**Wispr Flow desktop dictation** Focused text-box insertion; no native API | Optional plan limits, subscription and connectivity → use browser microphone, typing or guided entry. | 
+**Wispr Flow desktop dictation** Focused text-box insertion; no native API | Optional plan limits, subscription and connectivity → use browser microphone, typing or guided entry. |
 
-**Web Speech APIs** SpeechRecognition + hi-IN speechSynthesis | Browser support, network or installed voice may fail → text input; Hindi playback falls back to local eSpeak NG. | 
+**Web Speech APIs** SpeechRecognition + hi-IN speechSynthesis | If speech capture fails, use typed input. If the Hindi browser voice fails, playback falls back to local eSpeak NG. |
 
-**eSpeak NG in Docker** Local Hindi audio endpoint | Hosting/CPU cost; synthetic voice quality → bounded requests; if audio fails, read the visible Hindi script. | 
+**eSpeak NG in Docker** Local Hindi audio endpoint | Hosting/CPU cost; synthetic voice quality → bounded requests; if audio fails, read the visible Hindi script. |
 
-**Local extraction & Delhi checks** TypeScript / Zod; fuzzy names & curated aliases | Limited grammar; rule changes → clarification/guided entry, versioned rulebook and desk review. No external model calls. | 
+**Local extraction & Delhi checks** Structured fields, name comparisons and rules | Unsupported phrasing prompts clarification or guided entry. Rules remain versioned and subject to desk review. |
 
-**React + Vite / Express / Node 24** One Docker container, port 3000 | Hosting and maintenance remain; a running local deployment can use typed input, rules and local audio without internet. | 
+**React + Vite / Express / Node 24** One Docker container, port 3000 | Hosting and maintenance remain; a running local deployment can use typed input, rules and local audio without internet. |
 
-**No active LLM:** the planned OpenAI/Gemini adapter is not enabled. No per-request third-party AI/TTS API charge. Browser/Wispr voice is not guaranteed offline.
+**API-independent core:** extraction, checks and local Hindi audio incur no third-party AI/TTS API fees. Hosting costs remain. Broader OpenAI/Gemini parsing is planned, not enabled in this build.
 
-*Case state stays in tab memory; local TTS processes text in server memory. Browser/Wispr providers may receive audio. Native Wispr API requires separate access approval.*
+*Case state: tab memory. Local TTS: server memory. Browser/Wispr voice may need internet and send audio to providers.*
 
 ---
 
@@ -171,15 +173,15 @@ Use pilot evidence and operator referrals to recruit neighbouring CSCs and subdi
 
 Add Legal Heir, Domicile and Income workflows only after validating each jurisdiction’s rules.
 
-**Preparation time**Median seconds to reviewed draft
+**Preparation time** Median seconds to reviewed draft
 
-**Factual errors caught**Unique seeded issues; verify attribution
+**Factual errors caught** Unique seeded issues; verify attribution
 
-**Correction effort**Actions + retries, including typed fallback
+**Correction effort** Actions + retries, including typed fallback
 
-**Proposed pilot gate:** ≥25% lower median preparation time vs standard, with zero unflagged seeded critical errors. Counterbalance task order. These are targets; no field results or speed-up claim yet.
+**Proposed pilot gate:** ≥25% lower median preparation time vs standard, with zero unflagged seeded critical errors. Measure on matched tasks with counterbalanced order.
 
-*Benchmark instrumentation is built. A pilot partner is not yet secured; real rejection reduction requires longitudinal follow-up.*
+*Next milestone: secure the first desk partner and complete the 20-case shadow pilot.*
 
 ---
 
@@ -195,11 +197,13 @@ A working, zero-key preparation prototype with live dictation input, local check
 **What we are asking for**
 One North-West Delhi service desk partner for a 20-case shadow pilot—then expand only when the results justify it.
 
-**Code** github.com/rgb-99/Kahiye
+**Github** github.com/rgb-99/Kahiye
 
-**3-minute demo** [Add public / unlisted YouTube URL before submission]
+**3-minute demo** youtu.be/wf_zD9g9gmU
 
-*Speak the Details. Prepare with Clarity. · Team Kahiye · Round 2 prototype*
+**Live app** kahiye.onrender.com
+
+*Speak the Details. Prepare with Clarity. · Team Zero1 · Round 2 prototype*
 
 ---
 
@@ -207,7 +211,7 @@ One North-West Delhi service desk partner for a 20-case shadow pilot—then expa
 
 - Grounded in application commit 17432d8, inspected 30 November 2026. PRD and SYSTEM_DESIGN contain planned capabilities; implementation takes precedence.
 - Source [1]: [Delhi Revenue Department Gazette, 3 September 2026](https://revenue.delhi.gov.in/sites/default/files/revenue/circulars-orders/275980.pdf), pp. 4–5. Establishes 13 registration districts / 39 subdivisions coterminous with revenue boundaries and lists the 13 revenue districts. This replaces the brief's outdated 11/33 numbers. North-West's listed subdivisions are Kirari, Nangloi Jat and Rohini; verify the pilot desk's current jurisdiction.
-- Market scenarios (50 cases/month; 100/1,000 desks) and hundreds/thousands expansion targets are assumptions, not a census of certificate-serving CSCs or a measured TAM. No signed partners, customers, revenue or performance gains are claimed.
+- Source [2]: [MeitY written Lok Sabha reply, PIB, 5 August 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295103&lang=2&reg=48), state-wise CSC/VLE counts as of 30 June 2026: Delhi 3,884; India 516,787; UP 110,183 + Bihar 62,561 + MP 38,293 = 211,037 (our sum). These are network counts, not verified certificate-serving desks or paying customers. Do not add subdivisions as extra desks: that would conflate geographies and establishments. Market scenarios assume 50 cases/month and 100/1,000 desks; no measured demand, signed partners or performance gains are claimed.
 - [North-West Delhi service guidance](https://dmnorthwest.delhi.gov.in/service/legal-heir-certificate/) and [Revenue Department Surviving Member information](https://revenue.delhi.gov.in/revenue/surviving-member) underpin docs/DOMAIN_RULES.md. Public sources differ on some formalities; desk confirmation remains necessary. Surviving Member and Lal Dora are separate services.
 - Dependencies: package.json pins React 19.1.1, Express 5.1.0, Zod 4.6.7, Vite 7.3.8 and TypeScript 5.9.2. Docker uses Node 24 and eSpeak NG. [eSpeak NG](https://github.com/espeak-ng/espeak-ng) is GPL-3.0-or-later; preserve applicable licensing/source obligations when distributing it.
 - [Wispr Flow plans](https://wisprflow.ai/pricing): optional subscription/usage limits; no fixed price is assumed. [Native API quickstart](https://api-docs.wisprflow.ai/quickstart): separate approved access; not integrated. No active OpenAI/Gemini model; /api/extract returns live_mode_disabled even if a key is configured.
@@ -216,4 +220,4 @@ One North-West Delhi service desk partner for a 20-case shadow pilot—then expa
 - Code evidence: src/Workspace.tsx (workflow/benchmark); src/domain/workflow.ts (bounded parsing/corrections); src/domain/caseState.ts (mutation/review); src/domain/evidence.ts and review.ts (checks); fixtures.ts and domainFixtures.ts (six synthetic cases); src/voice.ts and tts.mjs (audio); server.mjs (capabilities, disabled live adapter); Dockerfile and docker-compose.yml (zero-key startup).
 - Benchmark protocol: compare the same factual difficulty across modes, rotate order to reduce learning effects, separate intake from correction actions, annotate typed fallbacks, and independently score unique seeded issues against the source packet. Current instrumentation records elapsed time, issues caught and correction effort; no completed comparative dataset is asserted. A shadow pilot is not proof of reduced official rejection rates.
 - Export: open deck.html in Chrome/Edge, click Print / Save as PDF, use Save as PDF, margins None, scale 100%, disable headers/footers and enable background graphics. CSS supplies 13.333 × 7.5 inch pages. Arrow keys navigate the screen deck; all eight slides print.
-- Before submission: replace the visible YouTube placeholder on slide 8, regenerate HTML/PDF and recheck all eight pages. Demo must be public/unlisted and ≤3 minutes. PDF must remain ≤30 pages and <10 MB. No live link is claimed.
+- Submission links supplied by Team Zero1: [Github](https://github.com/rgb-99/Kahiye), [Demo](https://youtu.be/wf_zD9g9gmU), [Live app](https://kahiye.onrender.com/). Verify video visibility and duration in the submission account. PDF must remain ≤30 pages and <10 MB. Regenerate HTML with node docs/pitch/build-deck.mjs after editing its slide data, then print again.

@@ -167,7 +167,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
           if(!localPause.current)await player.play();
           if(generation===playbackGeneration.current){setSentence(index);setStatus('Playing local Hindi audio (synthetic voice).');}
         }catch{
-          if(generation===playbackGeneration.current){stopPlayback();setStatus('Hindi audio could not play. Check site sound permissions and try Play Hindi again, or read aloud.');}
+          if(generation===playbackGeneration.current){stopPlayback();setStatus('Hindi audio could not play. Check site sound permissions and try Play in Hindi again, or read aloud.');}
         }finally{window.clearTimeout(timeout);}
       }
       if(sentences.length)void speakLocal(0);else stopPlayback();
@@ -205,7 +205,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
       localPause.current=!localPause.current;
       if(!localPause.current){
         setPaused(false);
-        if(player.src)void player.play().catch(()=>setStatus('Resume was blocked. Click Play Hindi again.'));
+        if(player.src)void player.play().catch(()=>setStatus('Resume was blocked. Click Play in Hindi again.'));
       }else{player.pause();setPaused(true);}return;
     }
     if(paused)window.speechSynthesis.resume();

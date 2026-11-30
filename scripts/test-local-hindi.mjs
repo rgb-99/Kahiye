@@ -28,7 +28,7 @@ try{
   assert.ok(decoded.duration>1&&decoded.nonzero);
   await page.getByRole('button',{name:/B · Family correction/}).click();
   await page.getByRole('button',{name:/^Read back/}).click();
-  await page.getByRole('button',{name:'Read aloud by operator',exact:true}).first().click();
+  await page.getByRole('button',{name:'Play in Hindi',exact:true}).first().click();
   await expect(page.locator('.readback article').first().getByText('Acknowledged',{exact:true})).toHaveCount(0);
   await expect.poll(()=>page.evaluate(()=>window.__localAudio?.currentTime??0)).toBeGreaterThan(0.1);
   await expect(page.locator('.readback article.speaking')).toHaveCount(1);
@@ -41,7 +41,7 @@ try{
   assert.equal(await page.evaluate(()=>window.__localAudio.getAttribute('src')),null);
   // No outside speech calls: only our Docker server and temporary in-memory blobs.
   await page.route('**/api/tts',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"test_outage"}'}));
-  await page.getByRole('button',{name:'Play Hindi',exact:true}).first().click();
+  await page.getByRole('button',{name:'Play in Hindi',exact:true}).first().click();
   await expect(page.getByRole('status')).toContainText('Hindi audio could not play');
   console.log(JSON.stringify({realWavBytes:wav.length,decoded,noBrowserHindiVoice:true,playbackClockAdvanced:true,pauseResume:true,stopReleasesAudio:true,serviceFailureHandled:true,physicalAudibilityNotVerified:true}));
 }finally{await browser.close();}

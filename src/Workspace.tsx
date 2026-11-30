@@ -327,10 +327,8 @@ export function Workspace(){
                 <h3>{s.title}</h3><p lang="hi">{s.text.split(/(?<=।)\s*/u).filter(Boolean).map((sentence,i)=><span key={i} style={voice.playing===s.id&&voice.sentence===i?{background:'#ffecad'}:undefined}>{sentence} </span>)}</p>
                 <div className="action-row">
                   <button className="subtle" onClick={()=>{voice.clear();setSection('members');setGuided(false);textarea.current?.focus();}}>Spot an error / Dictate fix</button>
-                  {voice.hindi&&<button className="button outline" onClick={()=>voice.play(s.id,s.text)}>{voice.playing===s.id?'Replay':'Play Hindi'}</button>}
-                  {voice.browserHindi&&voice.localHindi&&<button className="subtle" onClick={()=>voice.play(s.id,s.text,true)}>Use local Hindi audio</button>}
+                  {voice.hindi&&<button className="button outline" onClick={()=>voice.play(s.id,s.text)}>{voice.playing===s.id?'Replay in Hindi':'Play in Hindi'}</button>}
                   {voice.playing===s.id&&<><button className="subtle" onClick={voice.pause}>{voice.paused?'Resume':'Pause'}</button><button className="subtle" onClick={voice.stopPlayback}>Stop playback</button></>}
-                  <button className="button quiet" disabled={!voice.hindi} onClick={()=>voice.play(s.id,s.text)}>Read aloud by operator</button>
                   {!voice.hindi&&<button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'operator_read'})}>Confirm I read this aloud manually</button>}
                   {voice.hindi&&<button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'tts'})}>Confirm after listening</button>}
                   {c.readBack[s.id]&&<span className="status reviewed">Acknowledged</span>}

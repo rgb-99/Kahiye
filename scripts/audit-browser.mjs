@@ -159,7 +159,7 @@ await context.addInitScript(()=>{
 await probe('B17','Mock Hindi playback selects Hindi and stops before a correction preview',async()=>{
   await page.getByRole('button',{name:/B · Family correction/}).click();
   await page.getByRole('button',{name:/^Read back/}).click();
-  await page.getByRole('button',{name:'Play Hindi',exact:true}).first().click();
+  await page.getByRole('button',{name:'Play in Hindi',exact:true}).first().click();
   assert.equal(await page.evaluate(()=>window.__spoken.lang),'hi-IN');
   assert.equal(await page.locator('.readback article.speaking').count(),1);
   const before=await page.evaluate(()=>window.__cancelled);

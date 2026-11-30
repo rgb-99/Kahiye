@@ -122,10 +122,12 @@ export function parseSection(state:Case, section:SourceSegment['section'], origi
         if (spoken && date) result={kind:'person',role:'deceased',name:spoken[1],date};
       }
     } else if (section==='members') {
-      const correction=line.match(/^(?:correct\s+)?(.+?)\s+(?:is|का रिश्ता)\s+(?:deceased(?:'s)?\s+|(?:[^ ]+)'s\s+|मृतक की\s+)?([^,]+?)(?:,\s*not\s+.+)?[.!]?$/iu);
+      const correction=line.match(/^(?:correct\s+)?(.+?)\s+(?:is|का रिश्ता)\s+(?:deceased(?:'s)?\s+|(?:[^ ]+)'s\s+|मृतक की\s+)?([^,]+?)(?:,?\s+not\s+([^,]+))?$/iu);
       const hindi=line.match(/^([^ ]+)\s+([^ ]+)\s+(?:की|का|के|ki|ka|ke)\s+(.+?)\s+(?:नहीं|nahin|nahi)\s*[,،]?\s+([^ ]+)\s+(?:है|hai)[.!]?$/iu);
       if (correction || hindi) {
         const desired=relationEnding(hindi?.[4] ?? correction![2]);
+        const rejectedText=hindi?.[3] ?? correction?.[3];
+        const rejected=rejectedText?relationEnding(rejectedText):undefined;
         const name=identityKey(hindi?.[1] ?? correction![1]);
         const matches=state.survivingMembers.filter(m=>{
           const actual=identityKey(state.people[m.personId]?.name.value ?? '');
@@ -133,7 +135,7 @@ export function parseSection(state:Case, section:SourceSegment['section'], origi
         });
         const owner=hindi?.[2] ?? line.match(/\bis\s+([^ ]+)'s\s+/iu)?.[1];
         const deceased=identityKey(state.deceased.personId?state.people[state.deceased.personId]?.name.value ?? '':'');
-        if (desired && matches.length===1 && (!owner || owner.toLowerCase()==='deceased' || deceased.split(' ')[0]===identityKey(owner))) {
+        if (desired && (!rejectedText||(rejected&&rejected!==desired)) && matches.length===1 && (!owner || owner.toLowerCase()==='deceased' || deceased.split(' ')[0]===identityKey(owner))) {
           result={kind:'relationship',personId:matches[0].personId,relationship:desired};
         }
       }

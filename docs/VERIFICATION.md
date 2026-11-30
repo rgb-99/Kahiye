@@ -37,6 +37,14 @@ The final application source commit is `8e5a8db`; subsequent release-evidence co
 
 ## Physical speech checks
 
+### User device report, approximately 18:31 IST
+
+Repair verification: 30 unit tests and 10 Playwright browser scenarios passed, including the exact comma-free transcript. Strict type checking and production build passed; Docker was rebuilt on port 3000. These results supersede the earlier unit/browser totals above for this patch. The fresh-clone results above remain evidence for the earlier `8e5a8db` release, not a new fresh-clone claim for this repair.
+
+The user supplied a screenshot of external-dictation text `Pooja is Mahesh's sister not daughter.`. The original parser rejected it because it required a comma before `not`. This is an application parser failure, not evidence that dictation failed. A repair accepts optional punctuation while validating both relationship terms; unknown, contradictory and compound negations remain clarification-only. A new browser regression replays the exact supplied sentence. End-to-end correction on the user's device still requires a retest after this repair.
+
+The user's other screenshot explicitly shows **Hindi audio unavailable**. No browser Hindi voice was detected in that session; audible Hindi playback has not passed. Installing a Windows Hindi TTS voice and restarting the browser is a device setup path, subject to the browser exposing that voice. The operator-read fallback remains available.
+
 - Real microphone recognition: **not verified by automated tests**.
 - Actual Wispr desktop insertion: **user testing in progress**, not yet reported successful.
 - Audible installed Hindi voice: **user testing in progress**, not yet reported successful.

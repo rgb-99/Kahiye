@@ -8,6 +8,14 @@ import { spellingClass } from '../src/domain/evidence.ts';
 const put=(c:Case,op:Operation)=>applyProposal(c,manualProposal(c,'members',op,JSON.stringify(op)));
 
 describe('audited mutation regressions',()=>{
+  it.each(["Pooja is Mahesh's sister not daughter.","Pooja is Mahesh’s sister, not daughter."])('accepts the reported Wispr correction without depending on punctuation: %s',text=>{
+    const c=loadFixture('B');const p=parseSection(c,'members',text,'external_dictation');
+    expect(p.clarifications).toEqual([]);const n=applyProposal(c,p);
+    expect(n.survivingMembers.at(-1)?.relationship.value).toBe('sister');expect(n.survivingMembers).toHaveLength(5);expect(n.documents).toEqual(c.documents);
+  });
+  it.each(["Pooja is Mahesh's not daughter.","Pooja is Mahesh's sister not sister.","Pooja is Mahesh's sister not daughter and remove Aman."])('does not infer from invalid or compound negation: %s',text=>{
+    const p=parseSection(loadFixture('B'),'members',text,'external_dictation');expect(p.operations).toHaveLength(0);expect(p.clarifications).toHaveLength(1);
+  });
   it('accepts dictation punctuation and spoken role labels without weakening age validation',()=>{
     const c=newCase();const p=parseSection(c,'applicant','Applicant is Sunita, age 48.','external_dictation');
     expect(p.clarifications).toEqual([]);expect(p.operations[0]).toMatchObject({role:'applicant',name:'Sunita',age:48});

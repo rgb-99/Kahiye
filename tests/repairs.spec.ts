@@ -1,5 +1,18 @@
 import {test,expect} from '@playwright/test';
 
+test('reported Wispr sentence works without a comma before not',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:/B · Family correction/}).click();
+  await page.getByRole('button',{name:/^Read back/}).click();
+  await page.getByRole('button',{name:'Wispr Flow / External dictation'}).click();
+  await page.locator('#transcript').fill("Pooja is Mahesh's sister not daughter.");
+  await page.getByRole('button',{name:'Preview transcript'}).click();
+  await expect(page.getByText('Pooja Verma: daughter → sister')).toBeVisible();
+  await page.getByRole('button',{name:'Apply changes',exact:true}).click();
+  await expect(page.getByLabel('Relationship for Pooja Verma')).toHaveValue('sister');
+  await expect(page.locator('.summary')).toContainText('5 recorded');
+});
+
 test('Wispr-compatible insertion focuses the transcript and requires confirmation',async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Wispr Flow / External dictation'}).click();

@@ -1,5 +1,7 @@
 # Kahiye repair verification
 
+This is a dated verification log. For current run commands, see [Testing](TESTING.md). Fresh audit reports are generated in ignored `test-results/audits/`.
+
 30 November 2026 · baseline `c899ced` (audit of teammate app `f8a8389`).
 
 ## Implemented
@@ -31,7 +33,7 @@
 | Fresh-clone browser audit | All 17 probes passed against Docker on port 3000 |
 | Visual inspection | Desktop 1280 px and mobile 360 px reviewed; no horizontal overflow |
 
-Audit JSON records the tested commit, working-tree modification flag and source digest. A modified-tree result is not represented as an exact clean-commit run. Original failing evidence is preserved in `docs/audit-baseline/`. B05 was updated to enforce the new timed packet reveal; B16 accepts safe input rejection as well as safe text rendering. Neither assertion was removed.
+Audit JSON records the tested commit, working-tree modification flag and source digest. A modified-tree result is not represented as an exact clean-commit run. Original failing evidence is preserved in `docs/archive/audit-baseline/`. B05 was updated to enforce the new timed packet reveal; B16 accepts safe input rejection as well as safe text rendering. Neither assertion was removed.
 
 The final application source commit is `8e5a8db`; subsequent release-evidence commits change documentation/results only. The fresh-clone image serves `index-Tl10TN42.js` and `index-gAnEPs-e.css`, matching the local release build. Runtime checks confirmed UID 1000, no `/app/.env`, no OpenAI/Gemini keys, healthy service and `3000:3000` mapping. Package/image layers were cached; this is a clean source-clone check, not a claim of a cold-cache network test.
 
@@ -86,4 +88,3 @@ node scripts/audit-browser.mjs
 ```
 
 For installed Edge: set `PLAYWRIGHT_CHANNEL=msedge`, then run `npm run test:e2e`. The browser audit uses Edge. Alternatively set `AUDIT_START_SERVER=1` and `AUDIT_BASE_URL=http://127.0.0.1:3014` to have the audit start its own production server. Docker checks must use a clone with no `.env`; never delete an existing user's secrets file just to perform this test.
-

@@ -26,8 +26,8 @@ The production Docker app successfully starts at `http://localhost:3000`, with n
 | No-secret runtime | PASS | `/app/.env` absent; OpenAI/Gemini environment values absent |
 | Root and `/healthz` | PASS | HTTP 200, interactive Kahiye UI and health JSON |
 | Generated proposal schema | PASS | Regeneration produces no tracked schema change |
-| Added domain probes | **9 PASS / 15 failed expectations** | 24 probes; raw results in [AUDIT_DOMAIN_RESULTS.json](./AUDIT_DOMAIN_RESULTS.json) |
-| Added browser probes | **11 PASS / 6 failed expectations** | 17 probes; raw results in [AUDIT_BROWSER_RESULTS.json](./AUDIT_BROWSER_RESULTS.json) |
+| Added domain probes | **9 PASS / 15 failed expectations** | 24 probes; raw results in [AUDIT_DOMAIN_RESULTS.json](./audit-baseline/AUDIT_DOMAIN_RESULTS.json) |
+| Added browser probes | **11 PASS / 6 failed expectations** | 17 probes; raw results in [AUDIT_BROWSER_RESULTS.json](./audit-baseline/AUDIT_BROWSER_RESULTS.json) |
 | 360px layout | PASS on exercised screen | No horizontal overflow; desktop/mobile screenshots visually inspected |
 | Local flow with external browser requests blocked | PASS | Fixture checks and output still usable; localhost remains accessible |
 | Browser storage / reload | PASS for inspected localStorage/sessionStorage and reload | Both empty; refreshing clears case; not forensic memory/provider-retention verification |

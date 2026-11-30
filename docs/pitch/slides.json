@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "Kahiye / Team Zero1",
+    "title": "Hear the record.<br>Before you sign.",
+    "type": "hero",
+    "body": "<p class=\"brand\">Kahiye <span>कहिए</span></p><p class=\"lead\">Speak the Details. Prepare with Clarity.</p><p>A voice-first preparation assistant that lets bereaved families hear and correct application facts in Hindi before the operator prepares the paperwork.</p><div class=\"ribbon\">One certificate. One desk. North-West Delhi.</div><p class=\"small\">Round 2 working prototype · Six synthetic edge cases · Field pilot next</p>",
+    "note": "Team Zero1 · Surviving Member Certificate preparation · 30 November 2026"
+  },
+  {
+    "tag": "Problem and evidence",
+    "title": "Missing evidence has a documented cost:<br>an application can be rejected.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>Published consequence.</strong> Delhi e-District’s FAQ says required attachments not reaching the concerned subdivision within the applicable SLA can lead to rejection; a rejected application must be submitted again after completing the process.</p><p class=\"reading-row\"><strong>Published requirement.</strong> North-West Delhi’s service guidance requires identity proof for the applicant and every surviving family member, plus death evidence. Aadhaar is one accepted option, not the only one.</p><p class=\"reading-row\"><strong>Our preparation problem.</strong> An operator must reconcile spoken family accounts with records. “Mahesh Kumar” versus “Mahesh Chand,” a wrong relationship or a missing member’s ID needs review before copying the draft.</p><div class=\"callout\"><strong>Evidence boundary:</strong> official rules establish the failure mechanism. The local rejection rate, time lost and monthly case volume still need measurement at the first desk.</div>",
+    "note": "Sources: <a href=\"https://edistrict.delhi.gov.in/Public/ViewUploadScanDocumentTemplate?q=g6sa5aTbvm2FrSNk+Eid0rnfBI6JmZoYGKbydvAMPsc%3D\">Delhi e-District FAQ, rejection and attachments</a> · <a href=\"https://dmnorthwest.delhi.gov.in/service/legal-heir-certificate/\">North-West Delhi Surviving Member guidelines</a>"
+  },
+  {
+    "tag": "Solution / four-step workflow",
+    "title": "Speak. Check. Hear. Prepare.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>1. Speak the case.</strong> The operator dictates short sections after hearing the family, or types if preferred; each extracted proposal is previewed before applying.</p><p class=\"reading-row\"><strong>2. Check the evidence.</strong> Local rules compare operator-entered document observations with the case, flag missing IDs and preserve conflicting names.</p><p class=\"reading-row\"><strong>3. Hear and correct.</strong> The family hears plain Hindi and tells the operator what is wrong; the operator dictates the fix. Example: Pooja changes from daughter to sister only after preview and approval.</p><p class=\"reading-row\"><strong>4. Prepare the packet.</strong> Copy fields, a declaration draft and next steps. Example output: “Draft — needs desk review. Outstanding check: deceased name conflict — Mahesh Kumar / Mahesh Chand.”</p>",
+    "note": "Each correction updates the intended person; unrelated case details remain intact. The authority decides acceptance and issuance."
+  },
+  {
+    "tag": "Why voice / built today",
+    "title": "A spelling clash is a question to resolve,<br>not a name to silently fix.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>Who speaks?</strong> The operator uses dictation to enter or correct facts. The family speaks to the operator and listens to the Hindi record. Direct unrestricted family narration is not the current workflow.</p><p class=\"reading-row\"><strong>Why audio?</strong> The value is another way to check meaning: a family can hear “daughter” and correct it to “sister.” Dictation is optional; we have not established that it beats typing.</p><p class=\"reading-row\"><strong>What works today?</strong> Six synthetic cases, bounded Hindi/English/Hinglish parsing, reviewed corrections, source-specific name conflicts, per-person evidence checks, Hindi playback and copy/print drafts.</p><div class=\"callout\"><strong>The next voice test:</strong> ask five Hindi speakers to repeat names, dates and relationships after playback. Record misunderstandings and comfort with the voice before using it at a live desk.</div>",
+    "note": "Working prototype: browser speech input, external Wispr dictation compatibility and local Hindi audio. Real-user intelligibility study is next."
+  },
+  {
+    "tag": "Users and addressable opportunity",
+    "title": "Start with a private desk.<br>Size demand before scaling.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>User and buyer.</strong> Frontline operators use Kahiye; private CSC or facilitation-desk owners are the first buyer hypothesis. Bereaved families benefit without installing an app.</p><p class=\"reading-row\"><strong>Verified distribution.</strong> MeitY reports 3,884 CSCs in Delhi and 516,787 nationally as of 30 June 2026. UP, Bihar and MP together account for 211,037. These are network counts, not certificate demand.</p><p class=\"reading-row\"><strong>Why Delhi?</strong> One jurisdiction and an existing Delhi rulebook make in-person observation and operator feedback manageable. The urban wedge does not depend on rural CSC adoption. Delhi has 13 revenue districts and 39 subdivisions.</p><p class=\"reading-row\"><strong>Demand model.</strong> Annual Delhi applications × assisted-desk share = assisted cases. Divide by observed annual cases per desk to estimate the serviceable desk base. Both demand inputs are currently unknown; obtain them from desk records and district data before claiming a TAM.</p>",
+    "note": "Sources: <a href=\"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295103&amp;lang=2&amp;reg=48\">MeitY / PIB, 5 August 2026, state-wise CSC counts</a> · <a href=\"https://revenue.delhi.gov.in/sites/default/files/revenue/circulars-orders/275980.pdf\">Delhi Gazette, 3 September 2026</a>"
+  },
+  {
+    "tag": "Business model / explicit planning assumptions",
+    "title": "Price the time saved.<br>Prove the economics at one desk.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>Price to test: ₹499 per desk per month.</strong> A software subscription paid by the desk; optional voice-provider subscriptions are separate. This is a proposed price, not a government fee or current revenue.</p><p class=\"reading-row\"><strong>Illustrative desk value.</strong> Assume 50 cases/month, 5 minutes saved/case and labour valued at ₹150/hour. That equals 250 minutes, or ₹625/month of capacity. At these assumptions, about 40 cases/month cover the ₹499 fee.</p><p class=\"reading-row\"><strong>Initial rollout scenario.</strong> 100 paying desks × ₹499 × 12 = ₹598,800 annual revenue (₹5.99 lakh), before hosting, support and acquisition costs. At 50 cases/desk/month, these desks handle 60,000 preparations/year; this is not an estimate of all Delhi certificates.</p><div class=\"callout\"><strong>Decision rule:</strong> measure baseline time, eligible volume, support burden and willingness to pay. If the savings do not support the price, refine the product or stop expansion.</div>",
+    "note": "Planning assumptions, not observed demand or bookings. Revisit savings and error reduction are not monetised in this scenario."
+  },
+  {
+    "tag": "Dependencies / cost and fallback",
+    "title": "A local core.<br>Optional voice services with clear trade-offs.",
+    "type": "dependencies reading",
+    "body": "<p class=\"reading-row\"><strong>Wispr Flow is desktop compatibility, not an API integration.</strong> Free desktop allowance: 2,000 words/week, slowing thereafter; hard cap 5,000. Pro: US$15/user/month or US$144/year; regional pricing varies. Select Hinglish explicitly. If installation is blocked or limits are reached, use browser input or typing.</p><p class=\"reading-row\"><strong>Browser speech depends on the device and provider.</strong> SpeechRecognition support varies and can send audio to a server; test the chosen Chrome/Edge desktop. If capture fails, type. Hindi speechSynthesis falls back to local eSpeak NG.</p><p class=\"reading-row\"><strong>The local engine has no third-party model fee.</strong> React/TypeScript, Zod rules and Express/Node 24 run in one Docker container. No LLM is enabled. eSpeak NG is robotic; local compute and hosting still cost money.</p><p class=\"reading-row\"><strong>Neural Hindi audio is a future option.</strong> Google Neural2 is listed at US$16 per million characters beyond its free allowance. A 2,000-character read-back costs US$0.032 at that rate; 1,000 cost US$32. Not integrated; pilot intelligibility, consent and a spend cap come first.</p><p class=\"reading-row\"><strong>Hosting can add a cold start.</strong> If deployed on Render Free, 15 idle minutes trigger sleep and restart takes about a minute. Our account tier is unconfirmed; keep the local Docker demo available.</p>",
+    "note": "Price checks: 30 Nov 2026. <a href=\"https://docs.wisprflow.ai/articles/9559327591-f\">Wispr plan details</a> · <a href=\"https://cloud.google.com/text-to-speech/pricing\">Google TTS pricing</a> · <a href=\"https://render.com/docs/free\">Render Free limits</a>"
+  },
+  {
+    "tag": "Privacy / present behavior and pilot gate",
+    "title": "Explain the data path.<br>Ask before using external voice.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>What is stored today?</strong> Case facts live in browser-tab memory and disappear on refresh or Clear Case. The app does not persist case records. Clipboard and printed exports remain outside that session.</p><p class=\"reading-row\"><strong>What leaves the device?</strong> Browser recognition and Wispr may send audio to providers. Local-TTS requests send a sentence to the app server; on Render, that means the remote host. The app synthesizes in memory without storing text/audio files; provider retention is separate.</p><p class=\"reading-row\"><strong>Consent at the desk: proposed pilot procedure.</strong> Explain purpose, external processing and the typed/manual alternative in plain Hindi. Ask permission before capture; record the response through an approved desk process, not raw audio. If declined, use the local typed/manual route. Do not assume an applicant can consent for every adult relative.</p><p class=\"reading-row\"><strong>Required before real-family use.</strong> Add an explicit notice/choice flow, define desk/provider responsibilities and retention, and review children’s-data safeguards with the partner. DPDP implementation is phased; the notified 18-month tranche reaches May 2027. This prototype is not a compliance certification.</p>",
+    "note": "Source: <a href=\"https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf\">MeitY Digital Personal Data Protection Rules, 2025, phased commencement</a>. Public demonstrations use synthetic families."
+  },
+  {
+    "tag": "Go-to-market / validation plan",
+    "title": "Private operators first.<br>Government procurement is a separate track.",
+    "type": "reading",
+    "body": "<p class=\"reading-row\"><strong>1. Recruit one desk.</strong> Team Zero1 will shortlist ten private CSC/facilitation operators in North-West Delhi, visit them with the demo, and request three workflow interviews. Offer one free 20-case shadow pilot; no partner or operator quotes are claimed yet.</p><p class=\"reading-row\"><strong>2. Establish a real baseline.</strong> With permission, time ten consecutive standard preparations and log missing-evidence/rework causes without names. Have the operator choose anonymised held-out cases; counterbalance Standard, Typed and Spoken tasks, and independently score critical facts.</p><p class=\"reading-row\"><strong>3. Gate live use and payment.</strong> Complete the privacy steps, then test 20 shadow cases and five Hindi listeners. Target at least 25% lower median preparation time with no unflagged critical seeded errors. Include failed dictations, fallback time and a 30-day revisit check.</p><p class=\"reading-row\"><strong>4. Expand through demonstrated value.</strong> Seek paid conversion and two peer referrals. Approach government counters only through departmental approval/procurement. Add adjacent certificates after separate rule validation.</p>",
+    "note": "Next evidence: observed baseline, held-out error checks, audio intelligibility and willingness to pay. Synthetic benchmarks alone do not prove field benefit."
+  },
+  {
+    "tag": "Kahiye / Team Zero1",
+    "title": "A family that can hear the record<br>can help correct it.",
+    "type": "closing reading",
+    "body": "<p class=\"lead\">Seeking one North-West Delhi desk for a 20-case shadow pilot.</p><p class=\"reading-row\"><strong>Github — inspect and run the code.</strong> <a href=\"https://github.com/rgb-99/Kahiye\">github.com/rgb-99/Kahiye</a> · One-command Docker startup without API keys.</p><p class=\"reading-row\"><strong>Demo video — inspect the current workflow.</strong> <a href=\"https://youtu.be/wf_zD9g9gmU\">youtu.be/wf_zD9g9gmU</a> · Prototype walkthrough; not evidence of real-world speech accuracy or a completed field pilot.</p><p class=\"reading-row\"><strong>Live app — try a synthetic family.</strong> <a href=\"https://kahiye.onrender.com/\">kahiye.onrender.com</a> · Check a name clash, correct a relationship, play Hindi and prepare the draft.</p><div class=\"callout\"><strong>Speak the Details. Prepare with Clarity.</strong><br>One certificate, one desk, one city—then expand with evidence.</div>",
+    "note": "Team Zero1 · Working prototype · Human review stays in the loop"
+  }
+]

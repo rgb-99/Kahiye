@@ -7,9 +7,10 @@ Start with the [repository README](../README.md) to run or demo the app.
 - [Pitch PDF](pitch/Kahiye_Pitch_Deck.pdf)
 - [Slide copy and sources](pitch/PITCH_DECK_COPY.md)
 - [HTML presentation](pitch/deck.html) — arrow navigation and Print / Save as PDF
+- [Real-speech demo retake and field-evidence checklist](pitch/DEMO_RETAKE.md)
 - [Demo video](https://youtu.be/wf_zD9g9gmU) · [Live app](https://kahiye.onrender.com/)
 
-Edit `pitch/build-deck.mjs`, then run `node docs/pitch/build-deck.mjs` to regenerate HTML and copy. Print the HTML to regenerate the PDF; check all eight pages and links.
+Edit `pitch/slides.json`, then run `node docs/pitch/build-deck.mjs` to regenerate HTML and copy. Print the HTML to regenerate the PDF; check all ten pages and links.
 
 ## Product and engineering
 

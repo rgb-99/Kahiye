@@ -26,9 +26,14 @@
 | JSON proposal schema generation | Pass |
 | Custom source count | 1,212 nonblank/non-comment TS/TSX lines excluding fixture loaders, JSON, tests and dependencies |
 | Docker rebuild and health | Pass; `3000:3000`, main app served, UID 1000, no OpenAI/Gemini keys |
-| Fresh remote clone | Pending final release check below |
+| Fresh remote clone | Pass: GitHub commit `8e5a8db5574f3f2c70e037b2c878d4f706f616ec`, no `.env`, `docker-compose -p kahiye-audit up --build -d` |
+| Fresh-clone runtime smoke | Pass: root, two compiled assets, `/api/health`, capabilities and JSON 404 |
+| Fresh-clone browser audit | All 17 probes passed against Docker on port 3000 |
+| Visual inspection | Desktop 1280 px and mobile 360 px reviewed; no horizontal overflow |
 
 Audit JSON records the tested commit, working-tree modification flag and source digest. A modified-tree result is not represented as an exact clean-commit run. Original failing evidence is preserved in `docs/audit-baseline/`. B05 was updated to enforce the new timed packet reveal; B16 accepts safe input rejection as well as safe text rendering. Neither assertion was removed.
+
+The final application source commit is `8e5a8db`; subsequent release-evidence commits change documentation/results only. The fresh-clone image serves `index-Tl10TN42.js` and `index-gAnEPs-e.css`, matching the local release build. Runtime checks confirmed UID 1000, no `/app/.env`, no OpenAI/Gemini keys, healthy service and `3000:3000` mapping. Package/image layers were cached; this is a clean source-clone check, not a claim of a cold-cache network test.
 
 ## Physical speech checks
 

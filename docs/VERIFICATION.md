@@ -37,6 +37,14 @@ The final application source commit is `8e5a8db`; subsequent release-evidence co
 
 ## Physical speech checks
 
+### Local Hindi audio fallback repair
+
+The user confirmed relationship correction now works but Hindi read-back still does not. Docker now includes eSpeak NG with Hindi support. `/api/capabilities` reports `localHindiTts`; `/api/tts` accepts bounded plain text and emits an uncached WAV entirely in memory. The frontend uses local audio if browser Hindi voices are absent, falls back after native synthesis failure, and offers an explicit local option when both are available. Existing browser speech and operator-read paths remain.
+
+Verified against the rebuilt Docker app with `node scripts/test-local-hindi.mjs`: actual 143,340-byte Hindi WAV produced, browser decode yielded non-silent audio (2.239-second separate test phrase), playback clock advanced with browser Hindi voices forced empty, pause/resume worked, Stop released the audio source, invalid/oversized inputs were rejected, and service failure showed a recoverable message. Strict type checking, production build and all 11 existing browser scenarios passed. This is real synthesis and media playback, **not** a physical listening/quality result. User audibility and pronunciation feedback remain pending. Earlier browser-only availability failures below are historical.
+
+Privacy adjustment: read-back text now reaches the app server for local synthesis. It is not persisted or logged; on localhost that server is the user's Docker container. The UI and README disclose this. No outside TTS provider, key, audio file storage or host Windows modification is involved. The voice is intentionally labeled basic synthetic speech.
+
 ### Hindi input report, approximately 18:55 IST
 
 The user supplied `पूजा महेश की बहन है, बेटी नहीं।` in an empty case. Two independent issues were identified: no existing members to mutate, and the parser only supported the reverse Hindi order (`बेटी नहीं, बहन है`). The parser now supports both orders, optional commas and common `है/हैं` forms. It validates positive and negated relationships, preserves unique-person matching and owner checks, and gives a bilingual load-case explanation when the case is empty. This is bounded Hindi grammar support, not general Hindi conversation understanding. Unit tests cover the exact phrase, variants and unsafe negations; browser coverage tests both empty and loaded-case behavior.

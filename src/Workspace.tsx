@@ -242,7 +242,7 @@ export function Workspace(){
     <main className="shell">
       <div className="intro"><div><p className="eyebrow">NORTH-WEST DELHI · SERVICE DESK</p><h1>Surviving Member Certificate</h1><p>Record the family’s details, review the evidence, and prepare a draft for the desk.</p></div>
         <div className="case-badge">{c.synthetic?'Synthetic demo case':'New case'} <span>Revision {c.revision}</span></div></div>
-      <div className="mode-banner"><Icon name="shield"/><div><strong>{keyConfigured?'Key configured; live integration disabled — Local/Synthetic Mode':'Key not set — Running in Local/Synthetic Mode'}</strong><span>Case data stays in this tab. Browser microphone processing and Wispr Flow may send audio to their providers. Live LLM extraction is not enabled.</span></div></div>
+      <div className="mode-banner"><Icon name="shield"/><div><strong>{keyConfigured?'Key configured; live integration disabled — Local/Synthetic Mode':'Key not set — Running in Local/Synthetic Mode'}</strong><span>Case records stay in this tab. Local Hindi audio processes read-back text in this server’s memory without saving it. Browser microphone and Wispr Flow may use their providers.</span></div></div>
       <nav className="steps" aria-label="Case workflow">{steps.map((name,i)=><button type="button" key={name} aria-current={step===i?'step':undefined} onClick={()=>go(i)}><span className="step-icon"><Icon name={['speak','check','read','prepare'][i]}/></span><span>{name}<small>{['Capture details','Review evidence','Confirm in Hindi','Export a draft'][i]}</small></span></button>)}</nav>
       <div className="utility"><span>Device date {referenceDate()} · {voice.hindi?'Hindi audio available':'Operator read-aloud available'}</span><span><button className="subtle" disabled={!state.history.length} onClick={()=>{voice.clear();dispatch({type:'undo'});setProposal(null);}}>Undo last change</button><button className="subtle danger" onClick={()=>withDiscard(()=>replace(newCase()))}>Clear case</button></span></div>
       {trial&&<div className="trial"><span><strong>{trial.mode} · Case {trial.fixture}</strong> · {Math.max(0,Math.floor(((trial.end??clock)-trial.start)/1000))} seconds · {c.changes.length} actions · {standard?'Manual review':open.length+' outstanding'}</span>
@@ -322,11 +322,13 @@ export function Workspace(){
             <Roster c={c} propose={show}/>
             <Card title="Hindi read-back" tag={<span className="pill">Revision {c.revision}</span>}>
               {!voice.hindi&&<p className="hint">Hindi audio unavailable. The operator can read each section aloud.</p>}
+              {voice.localHindi&&<p className="hint">Local Hindi audio is available without an API key or installed browser voice. It uses a basic synthetic voice; check names carefully.</p>}
               <div className="readback">{script.map(s=><article key={s.id} className={voice.playing===s.id?'speaking':''}>
                 <h3>{s.title}</h3><p lang="hi">{s.text.split(/(?<=।)\s*/u).filter(Boolean).map((sentence,i)=><span key={i} style={voice.playing===s.id&&voice.sentence===i?{background:'#ffecad'}:undefined}>{sentence} </span>)}</p>
                 <div className="action-row">
                   <button className="subtle" onClick={()=>{voice.clear();setSection('members');setGuided(false);textarea.current?.focus();}}>Spot an error / Dictate fix</button>
                   {voice.hindi&&<button className="button outline" onClick={()=>voice.play(s.id,s.text)}>{voice.playing===s.id?'Replay':'Play Hindi'}</button>}
+                  {voice.browserHindi&&voice.localHindi&&<button className="subtle" onClick={()=>voice.play(s.id,s.text,true)}>Use local Hindi audio</button>}
                   {voice.playing===s.id&&<><button className="subtle" onClick={voice.pause}>{voice.paused?'Resume':'Pause'}</button><button className="subtle" onClick={voice.stopPlayback}>Stop playback</button></>}
                   <button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'operator_read'})}>Read aloud by operator</button>
                   {voice.hindi&&<button className="button quiet" onClick={()=>dispatch({type:'ack',id:s.id,method:'tts'})}>Confirm after listening</button>}

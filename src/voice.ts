@@ -20,6 +20,12 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
   const finalTimer=useRef<number|undefined>(undefined);
   const ttsTimer=useRef<number|undefined>(undefined);
   const utterance=useRef<SpeechSynthesisUtterance|null>(null);
+  const audio=useRef<HTMLAudioElement|null>(null);
+  const audioUrl=useRef<string|null>(null);
+  const audioRequest=useRef<AbortController|null>(null);
+  const playbackGeneration=useRef(0);
+  const localPause=useRef(false);
+  const [localHindi,setLocalHindi]=useState(false);
   const [listening,setListening]=useState(false);
   const [interim,setInterim]=useState('');
   const [status,setStatus]=useState('');
@@ -29,10 +35,14 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
   const [voices,setVoices]=useState(()=>window.speechSynthesis?.getVoices()??[]);
   const hindi=voices.find(v=>/^hi(?:-|$)/i.test(v.lang));
   useEffect(()=>{
+    const controller=new AbortController();
+    fetch('/api/capabilities',{signal:controller.signal}).then(r=>r.json()).then(c=>setLocalHindi(c.localHindiTts===true)).catch(()=>{});
     const synth=window.speechSynthesis;
     const refresh=()=>setVoices(synth.getVoices());
     synth?.addEventListener('voiceschanged',refresh);
     return ()=>{
+      controller.abort();playbackGeneration.current++;audioRequest.current?.abort();audio.current?.pause();
+      if(audioUrl.current)URL.revokeObjectURL(audioUrl.current);
       synth?.removeEventListener('voiceschanged',refresh);
       window.clearTimeout(timer.current);
       window.clearTimeout(finalTimer.current);
@@ -45,6 +55,11 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
     };
   },[]);
   function stopPlayback(){
+    localPause.current=false;
+    playbackGeneration.current++;
+    audioRequest.current?.abort();audioRequest.current=null;
+    if(audio.current){audio.current.onended=null;audio.current.onerror=null;audio.current.pause();audio.current.removeAttribute('src');audio.current.load();audio.current=null;}
+    if(audioUrl.current){URL.revokeObjectURL(audioUrl.current);audioUrl.current=null;}
     window.clearTimeout(ttsTimer.current);
     utterance.current=null;
     window.speechSynthesis?.cancel();
@@ -127,11 +142,37 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
       return false;
     }
   }
-  function play(id:string,text:string){
-    if(!hindi||!window.speechSynthesis)return;
+  function play(id:string,text:string,forceLocal=false){
+    if(!hindi&&!localHindi){setStatus('Hindi audio is unavailable. Read this section aloud.');return;}
     cancelCapture();
     stopPlayback();
     const sentences=text.split(/(?<=।)\s*/u).filter(Boolean);
+    if((forceLocal||!hindi)&&localHindi){
+      const generation=playbackGeneration.current;
+      const player=new Audio();audio.current=player;
+      setPlaying(id);setStatus('Preparing local Hindi audio…');
+      async function speakLocal(index:number){
+        if(generation!==playbackGeneration.current)return;
+        const controller=new AbortController();audioRequest.current=controller;
+        const timeout=window.setTimeout(()=>controller.abort(),12000);
+        try{
+          const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:sentences[index]}),signal:controller.signal});
+          if(!response.ok)throw new Error('Audio service returned '+response.status);
+          const blob=await response.blob();
+          if(generation!==playbackGeneration.current)return;
+          if(audioUrl.current)URL.revokeObjectURL(audioUrl.current);
+          audioUrl.current=URL.createObjectURL(blob);player.src=audioUrl.current;
+          player.onended=()=>{if(generation!==playbackGeneration.current)return;if(index+1<sentences.length)void speakLocal(index+1);else stopPlayback();};
+          player.onerror=()=>{if(generation===playbackGeneration.current){stopPlayback();setStatus('Audio could not play. Check browser sound permissions or read aloud.');}};
+          if(!localPause.current)await player.play();
+          if(generation===playbackGeneration.current){setSentence(index);setStatus('Playing local Hindi audio (synthetic voice).');}
+        }catch{
+          if(generation===playbackGeneration.current){stopPlayback();setStatus('Hindi audio could not play. Check site sound permissions and try Play Hindi again, or read aloud.');}
+        }finally{window.clearTimeout(timeout);}
+      }
+      if(sentences.length)void speakLocal(0);else stopPlayback();
+      return;
+    }
     function speak(index:number){
     const request=new SpeechSynthesisUtterance(sentences[index]);
     utterance.current=request;
@@ -147,6 +188,7 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
     request.onend=()=>{if(utterance.current===request){if(index+1<sentences.length)speak(index+1);else stopPlayback();}};
     request.onerror=()=>{
       if(utterance.current!==request)return;
+      if(localHindi){play(id,text,true);return;}
       stopPlayback();
       setStatus('Hindi audio could not start. You can read the section aloud.');
     };
@@ -158,6 +200,14 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
   }
   function pause(){
     if(!playing)return;
+    if(audio.current){
+      const player=audio.current;
+      localPause.current=!localPause.current;
+      if(!localPause.current){
+        setPaused(false);
+        if(player.src)void player.play().catch(()=>setStatus('Resume was blocked. Click Play Hindi again.'));
+      }else{player.pause();setPaused(true);}return;
+    }
     if(paused)window.speechSynthesis.resume();
     else window.speechSynthesis.pause();
     setPaused(!paused);
@@ -167,5 +217,5 @@ export function useVoice(setText:(updater:(previous:string)=>string)=>void,onFin
     stopPlayback();
     setStatus('');
   }
-  return {supportsCapture:!!BrowserRecognition,hindi:!!hindi,listening,interim,status,playing,sentence,paused,startCapture,stopCapture,stopPlayback,play,pause,clear};
+  return {supportsCapture:!!BrowserRecognition,hindi:!!hindi||localHindi,localHindi,browserHindi:!!hindi,listening,interim,status,playing,sentence,paused,startCapture,stopCapture,stopPlayback,play,pause,clear};
 }

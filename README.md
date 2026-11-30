@@ -36,7 +36,11 @@ Expand **Domain scenarios** for the three complete DOMAIN_RULES cases. Original 
 
 ## Speech and privacy
 
-Browser microphone access and Hindi playback depend on the browser, permissions, and installed voices. Browser recognition may use an external speech service. Text input and operator read-aloud work without recognition or Hindi audio. OS-level dictation can insert text in the transcript field when the operator has it configured.
+Browser microphone access depends on browser permissions and may use an external speech service. Hindi playback prefers an installed browser Hindi voice and now falls back to **eSpeak NG inside Docker** when none exists (or browser synthesis fails). No API key or Windows voice installation is required for Docker read-back. The fallback is a basic synthetic voice, not natural neural speech. If a browser voice exists but sounds wrong, select **Use local Hindi audio**. Text input and operator read-aloud remain available.
+
+The local fallback posts one sentence to `/api/tts` on the app server, synthesizes in memory and returns an uncached WAV. Neither text nor audio is written to disk or logged by the application. Stop/Clear cancels pending fetches and releases temporary audio URLs. The endpoint limits text length, concurrency, execution time and output size. With public hosting, this processing occurs on that host, not on the operator's laptop. Native `npm start` requires `espeak-ng` on PATH for this fallback; Docker installs it automatically. Vite-only development still depends on browser speech unless connected to the backend.
+
+Dependency: [eSpeak NG](https://github.com/espeak-ng/espeak-ng), packaged by Debian (GPL-3.0-or-later; package copyright/license notices remain in the container). Hindi support is listed in its [language documentation](https://github.com/espeak-ng/espeak-ng/blob/master/docs/languages.md). The synthesizer runs as a separate executable; Kahiye sends plain text through stdin, never a shell command.
 
 **Wispr Flow:** click **Wispr Flow / External dictation**, use the installed desktop app's configured shortcut, then preview the inserted text. This compatibility path needs no Kahiye API key. Flow itself requires an account/internet. Its official native API exists but requires approved access and is not connected here. See [integration decision and setup](docs/WISPR_INTEGRATION.md).
 
@@ -54,6 +58,8 @@ node scripts/audit-domain.mjs
 node scripts/audit-browser.mjs
 node scripts/smoke.mjs
 node scripts/check-custom-lines.mjs
+# Real local Hindi WAV generation and browser playback (Docker must be running):
+node scripts/test-local-hindi.mjs
 ```
 
 Set `PLAYWRIGHT_CHANNEL=msedge` to run the browser tests with an installed Edge. The tests cover the unseen intake preview, all three fixture scenarios at domain level, correction scope, undo, preserved evidence conflicts, and the small-screen layout. Test actual microphone capture, spoken correction, and installed Hindi playback on the submission device.
